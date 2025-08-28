@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Артем Эрастов - Продуктовый и Операционный менеджер</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1d1d1f;
+            --secondary-color: #007aff;
+            --accent-color: #ff2d55;
+            --background-color: #ffffff;
+            --light-background: #f5f5f7;
+            --text-color: #1d1d1f;
+            --light-text: #86868b;
+            --border-color: #d2d2d7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+        
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            background: var(--light-background);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .header-photo {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 30px;
+        }
+        
+        .header-photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        
+        .tagline {
+            font-size: 24px;
+            color: var(--light-text);
+            font-weight: 400;
+            margin-bottom: 24px;
+            max-width: 600px;
+        }
+        
+        .contact-info {
+            font-size: 18px;
+            color: var(--light-text);
+        }
+        
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+        
+        h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+        .transition-card {
+            background: var(--light-background);
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+        
+        .transition-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            font-size: 17px;
+            color: var(--text-color);
+        }
+        
+        .skills-grid, .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+        
+        .skill-card, .case-card {
+            background: var(--light-background);
+            padding: 30px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .skill-card:hover, .case-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .test-case {
+            background: var(--light-background);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        
+        .test-solution {
+            padding: 30px 0;
+        }
+        
+        ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--light-background);
+            color: var(--light-text);
+            font-size: 14px;
+        }
+        
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        a:hover {
+            color: var(--primary-color);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: background-color 0.2s ease;
+            font-size: 17px;
+        }
+        
+        .cta-button:hover {
+            background-color: #0071e3;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .tagline {
+                font-size: 20px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .skills-grid, .cases-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-photo {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-photo">
+                    <img src="my_photo.jpg" alt="Фото Артема Эрастова">
+                </div>
+                <h1>Артем Эрастов</h1>
+                <p class="tagline">Операционный директор с продуктовым подходом к менеджменту</p>
+                <div class="contact-info">
+                    <p>+7 (909) 679-09-94 | artjom.erastov@yandex.ru | Москва</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="about">
+            <h2>Обо мне</h2>
+            <p>Опытный операционный директор с 13-летним опытом управления компаниями в нефтегазовой, химической и финансовой отраслях. В настоящее время активно развиваюсь в сфере IT и продуктового менеджмента, где могу применить свой опыт управления бизнес-процессами, анализа рынка и стратегического планирования.</p>
+            
+            <div class="transition-card">
+                <h3>Переход в IT и продуктовый менеджмент</h3>
+                <p>Развитие:</p>
+                <ul>
+                    <li>Курсы Яндекс по продуктовому менеджменту</li>
+                    <li>Курсы Вани Замесина AJBTD (как делать продукт)</li>
+                </ul>
+                <p>Скиллы:</p>
+                <ul>
+                    <li>Знаю методы анализа рынка: TAM, SAM, SOM</li>
+                    <li>Провожу исследования ЦА (глубинные интервью, опросы)</li>
+                    <li>Провожу анализ конкурентов (SWOT-анализ)</li>
+                    <li>Использую инструменты AI для вайрфрейминга и вайбкодинга</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Ключевые навыки</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Операционное управление</h3>
+                    <p>Lean/Six Sigma, Agile/Waterfall, построение KPI, инжиниринг процессов, управление цепочками поставок</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Финансы и аналитика</h3>
+                    <p>Управление P&L, cash flow, бюджетирование, risk management, финансовое моделирование</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Цифровые решения</h3>
+                    <p>ERP, Bitrix24, Jira, Power BI, API/EDI-интеграции, RPA</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Управление продуктом</h3>
+                    <p>Изучение рынка (TAM/SAM/SOM), анализ конкурентов (SWOT), исследования ЦА, приоритизация, планирование</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cases">
+            <h2>Кейсы из практики</h2>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <h3>Оптимизация бизнес-процессов</h3>
+                    <p>Реинжиниринг бизнес-процессов с повышением операционной эффективности на 40%. Внедрение цифровых инструментов (ERP/Bitrix24) сократило ручной труд на 40%.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Управление рисками</h3>
+                    <p>Снижение дебиторской задолженности более чем на 250 млн руб. через внедрение системы предиктивной аналитики для cash flow (точность прогнозов 92%).</p>
+                </div>
+                <div class="case-card">
+                    <h3>Рост бизнеса</h3>
+                    <p>Увеличение прибыли на 86% за 2022 год (900 млн руб. выручки без НДС). Заключение контрактов с 15+ федеральными заказчиками.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="test-case">
+            <h2>Тестовый кейс: Приоритизация проектов</h2>
+            
+            <div class="test-case">
+                <h3>Контекст</h3>
+                <p>R&D-отдел с ограниченными ресурсами и 4 проектами:</p>
+                <ol>
+                    <li>Платформа онбординга (срок 2 мес, критично для запуска продукта)</li>
+                    <li>Система автоматического комплаенса (требование регулятора, срок 3 мес)</li>
+                    <li>Новый клиентский портал (желаемый срок 4 мес, много FE/UI работ)</li>
+                    <li>Отчётный модуль для внутреннего учёта (срок гибкий)</li>
+                </ol>
+            </div>
+
+            <div class="test-solution">
+                <h3>Мое решение</h3>
+                
+                <h4>1. Приоритизация проектов</h4>
+                <p>Порядок приоритетов:</p>
+                <ol>
+                    <li><strong>Система автоматического комплаенса</strong> - обязательное требование регулятора</li>
+                    <li><strong>Платформа онбординга</strong> - критично для запуска нового продукта</li>
+                    <li><strong>Новый клиентский портал</strong> - важно для привлечения клиентов</li>
+                    <li><strong>Отчётный модуль</strong> - внутренний проект с гибким сроком</li>
+                </ol>
+                
+                <h4>2. План на 3 месяца и распределение ресурсов</h4>
+                <p>Ключевое ограничение - системный архитектор (SA) и бизнес-аналитики (BA):</p>
+                <ul>
+                    <li><strong>Месяц 1:</strong> Фокус на комплаенсе, подготовка онбординга</li>
+                    <li><strong>Месяц 2:</strong> Активная разработка онбординга, продолжение комплаенса</li>
+                    <li><strong>Месяц 3:</strong> Финализация комплаенса, активная разработка онбординга, старт портала</li>
+                </ul>
+                
+                <h4>3. Управление рисками</h4>
+                <p>Ключевые риски и решения:</p>
+                <ul>
+                    <li>Узкое место - SA и BA: четкое расписание, возможное привлечение внешнего консультанта</li>
+                    <li>Срыв сроков из-за интеграций: раннее общение с поставщиками API, разработка заглушек</li>
+                    <li>Нереалистичные ожидания заказчиков: прозрачная коммуникация, регулярные отчеты</li>
+                </ul>
+                
+                <h4>4. Сценарий встречи с заказчиками</h4>
+                <p>Четкое объяснение приоритетов на основе бизнес-рисков:</p>
+                <ul>
+                    <li>Сначала закрываем риски несоответствия закону</li>
+                    <li>Затем - риски срыва запуска продукта</li>
+                    <li>Далее - инициативы развития и оптимизации</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Образование и курсы</h2>
+            <ul>
+                <li>Ярославская Военная финансово-экономическая академия, Финансы и кредит</li>
+                <li>Цифровая трансформация для CEO (CRM Academy)</li>
+                <li>Операционное управление в кризис</li>
+                <li>Цифровая трансформация бизнеса (Skillbox)</li>
+                <li>Курсы Яндекс по продуктовому менеджменту (в процессе)</li>
+                <li>Курсы Вани Замесина (в процессе)</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Контакты</h2>
+            <p>Готов к обсуждению возможностей в продуктовом менеджменте и операционном управлении в IT-сфере.</p>
+            <p>Телефон: +7 (909) 679-09-94</p>
+            <p>Email: <a href="mailto:artjom.erastov@yandex.ru">artjom.erastov@yandex.ru</a></p>
+            <p>Проживаю в Москве, готов к удаленной работе и командировкам.</p>
+            <a href="https://t.me/Erastov_Artem" class="cta-button">Написать мне в Telegram</a>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Артем Эрастов &copy; 2025</p>
+        </div>
+    </footer>
+</body>
+</html>
